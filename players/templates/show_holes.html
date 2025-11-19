@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<link rel="stylesheet" href="{% static 'table.css' %}">
+<head>
+<title>Show Golfers</title>
+        <META http-equiv=Content-Language content=en-us>
+        <META http-equiv=Content-Type content="text/html; charset=utf-8">
+</head>
+<body id = 'body_id'>
+  <script>
+        function goBack() {
+            window.history.back()
+       }
+    </script>
+  <B><SPAN style="FONT-SIZE: 32px">
+  <P align=center><BR>
+  {{name}}'s 2025 Breakfastball Score Detail<BR> 
+  <button id="button_id" onclick="goBack()"><b>Return to Member List</b></button>
+<table id='roster_tbl' cellPadding=7 >
+  <tr>
+    <TH width="10%" id='roster_hdr' >Date</TH>
+    <TH width="4%" id='roster_hdr' >Tee</TH>
+    <TH width="2%" id='roster_hdr' >1</TH>
+    <TH width="2%" id='roster_hdr' >2</TH>
+    <TH width="2%" id='roster_hdr' >3</TH>
+    <TH width="2%" id='roster_hdr' >4</TH>
+    <TH width="2%" id='roster_hdr' >5</TH>
+    <TH width="2%" id='roster_hdr' >6</TH>
+    <TH width="2%" id='roster_hdr' >7</TH>
+    <TH width="2%" id='roster_hdr' >8</TH>
+    <TH width="2%" id='roster_hdr' >9</TH>
+    <TH width="5%" id='roster_hdr' >Front</TH>
+    <TH width="2%" id='roster_hdr' >10</TH>
+    <TH width="2%" id='roster_hdr' >11</TH>
+    <TH width="2%" id='roster_hdr' >12</TH>
+    <TH width="2%" id='roster_hdr' >13</TH>
+    <TH width="2%" id='roster_hdr' >14</TH>
+    <TH width="2%" id='roster_hdr' >15</TH>
+    <TH width="2%" id='roster_hdr' >16</TH>
+    <TH width="2%" id='roster_hdr' >17</TH>
+    <TH width="2%" id='roster_hdr' >18</TH>
+    <TH width="5%" id='roster_hdr' >Back</TH>
+    <TH width="5%" id='roster_hdr' >Total</TH>
+  </tr>
+    {% for hole in holes %}
+    <tr>
+      <td id='roster_id'>{{ hole.date }} </td>
+      <td id='roster_id'>{{ hole.tee }} </td>
+      <td id='roster_id'>{{ hole.h1 }} </td>
+      <td id='roster_id'>{{ hole.h2 }} </td>
+      <td id='roster_id'>{{ hole.h3 }} </td>
+      <td id='roster_id'>{{ hole.h4 }} </td>
+      <td id='roster_id'>{{ hole.h5 }} </td>
+      <td id='roster_id'>{{ hole.h6 }} </td>
+      <td id='roster_id'>{{ hole.h7 }} </td>
+      <td id='roster_id'>{{ hole.h8 }} </td>
+      <td id='roster_id'>{{ hole.h9 }} </td>
+      <td id='roster_id'>{{ hole.front }} </td>
+      <td id='roster_id'>{{ hole.h10 }} </td>
+      <td id='roster_id'>{{ hole.h11 }} </td>
+      <td id='roster_id'>{{ hole.h12 }} </td>
+      <td id='roster_id'>{{ hole.h13 }} </td>
+      <td id='roster_id'>{{ hole.h14 }} </td>
+      <td id='roster_id'>{{ hole.h15 }} </td>
+      <td id='roster_id'>{{ hole.h16 }} </td>
+      <td id='roster_id'>{{ hole.h17 }} </td>
+      <td id='roster_id'>{{ hole.h18 }} </td>
+      <td id='roster_id'>{{ hole.back }} </td>
+      <td id='roster_id'>{{ hole.total }} </td>
+  
+    </tr>
+    {% endfor %}
+  </table>
+  
+</body>
+</html>

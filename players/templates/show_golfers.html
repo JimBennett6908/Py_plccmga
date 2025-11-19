@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<link rel="stylesheet" href="{% static 'table.css' %}">
+<head>
+<title>Show Golfers</title>
+        <META http-equiv=Content-Language content=en-us>
+        <META http-equiv=Content-Type content="text/html; charset=utf-8">
+</head>
+<body id = 'body_id'>
+  <B><SPAN style="FONT-SIZE: 32px">
+  <P align=center><BR>
+  PLCC Current Members<BR> 
+
+
+<table id='roster_tbl' cellPadding=7 >
+  <tr>
+    <TH width="20%" id='roster_hdr' >NAME</TH>
+    <TH width="15%" id='roster_hdr' >EMAIL</TH>
+    <TH width="5%" id='roster_hdr' >INDEX</TH>
+    <TH width="20%" id='roster_hdr' >WHS Handicap R/G/W/B/Y</TH>
+
+    <TH colspan="2" width="20%" id='roster_hdr' >SCORES</TH>
+  </tr>
+  {% for golfer in golfers %}
+    <tr>
+      <td id='roster_id'>{{ golfer.name }} </td>
+      <td id='roster_id'>{{ golfer.email }} </td>
+      <td id='roster_id'>{{ golfer.index }} </td>
+      <td id='roster_id'>{{ golfer.handicaps }} </td>
+      <td id='roster_id'><a href="history/{{ golfer.id }}">Score History </td>
+      <td id='roster_id'><a href="detail/{{ golfer.id }}">Score Detail </td>
+
+    </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>

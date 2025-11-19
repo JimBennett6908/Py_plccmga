@@ -1,0 +1,19 @@
+#roster_hdr{
+    FONT-SIZE: 18px; 
+    TEXT-DECORATION: underline;
+    font-weight:bold;
+    border:solid 1px;
+    border-spacing:0px;
+}
+#roster_id{
+    FONT-SIZE: 18px; 
+    font-weight:bold;
+    border:solid 1px;
+    border-spacing:0px;
+}
+#body_id {
+  background-color: lightsteelblue;
+}
+table {
+  width: 100%;
+}

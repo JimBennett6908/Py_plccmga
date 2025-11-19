@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<link rel="stylesheet" href="{% static 'table.css' %}">
+<head>
+<title>Show Golfers </title>
+        <META http-equiv=Content-Language content=en-us>
+        <META http-equiv=Content-Type content="text/html; charset=utf-8">
+</head>
+<body id = 'body_id'>
+  <script>
+        function goBack() {
+            window.history.back()
+       }
+  </script>
+  <B><SPAN style="FONT-SIZE: 32px">
+  <P align=center><BR>
+  {{name}}'s 2025 Breakfastball Scores<BR> 
+   <button id="button_id" onclick="goBack()"><b>Return to Member List</b></button>
+<table id='roster_tbl' cellPadding=7 >
+  <tr>
+    <TH width="20%" id='roster_hdr' >DATE</TH>
+    <TH width="20%" id='roster_hdr' >TEE</TH>
+    <TH width="20%" id='roster_hdr' >SCORE</TH>
+    <TH width="20%" id='roster_hdr' >Handicap</TH>
+    <TH width="20%" id='roster_hdr' >Net</TH>
+  </tr>
+  {% for score in scores %}
+   <tr>
+      <td id='roster_id'>{{ score.date }} </td>
+      <td id='roster_id'>{{ score.tee }} </td>
+     <td id='roster_id'>{{ score.score }} </td>
+     <td id='roster_id'>{{ score.handicap}} </td>
+     <td id='roster_id'>{{ score.net}} </td>
+   </tr>
+  {% endfor %}
+  </table>
+
+</body>
+</html>
